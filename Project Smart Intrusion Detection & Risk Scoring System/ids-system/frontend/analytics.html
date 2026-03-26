@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Analytics — Aegis SOC</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.1" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ─────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-name">Aegis SOC</div>
+        <div class="sidebar-tagline">Threat Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="alerts.html" class="sidebar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+        </svg>
+        <span>Alerts</span>
+      </a>
+      <a href="analytics.html" class="sidebar-link active">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+        </svg>
+        <span>Analytics</span>
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" onclick="logout()">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main Area ────────────────────────────────── -->
+  <div class="main-area">
+    <header class="page-header">
+      <div class="page-title-area">
+        <h1 class="page-title">Analytics</h1>
+        <p class="page-subtitle">Risk insights, attacker profiling, and threat methodology</p>
+      </div>
+      <div class="header-right">
+        <span id="apiStatus" class="status-pill status-checking">Checking...</span>
+        <span id="lastUpdated" class="last-updated">—</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Summary snapshot -->
+      <div class="grid-3">
+        <article class="stat-card">
+          <div class="stat-label">Total Alerts</div>
+          <div class="stat-value" id="anTotal">—</div>
+          <div class="stat-helper">All ingested events</div>
+        </article>
+        <article class="stat-card" data-variant="critical">
+          <div class="stat-label">Critical + High</div>
+          <div class="stat-value" id="anHighCrit">—</div>
+          <div class="stat-helper">Priority incidents</div>
+        </article>
+        <article class="stat-card" data-variant="medium">
+          <div class="stat-label">Medium + Low</div>
+          <div class="stat-value" id="anMedLow">—</div>
+          <div class="stat-helper">Monitored activity</div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <!-- Risk composition -->
+        <div class="card panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <div class="panel-title">Risk Composition</div>
+              <div class="panel-sub">Proportional breakdown by severity</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="anRiskBars"><div class="loading-row"><div class="spin"></div><span>Loading...</span></div></div>
+          </div>
+        </div>
+
+        <!-- Top attacker analysis -->
+        <div class="card panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <div class="panel-title">Attacker Analysis</div>
+              <div class="panel-sub">High-risk source IP breakdown</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="anAttackers"><div class="loading-row"><div class="spin"></div><span>Loading...</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk scoring methodology -->
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-title">Risk Scoring Methodology</div>
+            <div class="panel-sub">How Aegis SOC computes threat risk scores from Suricata telemetry</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="methodology-list">
+            <div class="methodology-item">
+              <div class="method-dot" style="background:var(--critical)"></div>
+              <div>
+                <div class="method-title">Signature Keyword Detection</div>
+                <div class="method-desc">Alert signatures containing "scan" (+20), "brute force" (+30), "malware" (+40), or "suspicious dns" (+15) trigger weighted additions based on threat category.</div>
+              </div>
+            </div>
+            <div class="methodology-item">
+              <div class="method-dot" style="background:var(--high)"></div>
+              <div>
+                <div class="method-title">Suricata Severity Level</div>
+                <div class="method-desc">Suricata assigns severity 1 (critical) through 3 (informational). Severity 1 adds +40, severity 2 adds +30, severity 3 adds +20 to the risk score.</div>
+              </div>
+            </div>
+            <div class="methodology-item">
+              <div class="method-dot" style="background:var(--medium)"></div>
+              <div>
+                <div class="method-title">Port Scanning Behavior</div>
+                <div class="method-desc">If a source IP targets more than 10 unique destination ports within the observation window, +20 is added — indicating reconnaissance activity.</div>
+              </div>
+            </div>
+            <div class="methodology-item">
+              <div class="method-dot" style="background:var(--accent)"></div>
+              <div>
+                <div class="method-title">Burst Traffic Pattern</div>
+                <div class="method-desc">Unusually high traffic volume from a single source within the activity window triggers a +15 burst indicator, suggesting automated tools or DDoS behavior.</div>
+              </div>
+            </div>
+            <div class="methodology-item">
+              <div class="method-dot" style="background:var(--low)"></div>
+              <div>
+                <div class="method-title">Repeated Source Activity</div>
+                <div class="method-desc">Multiple detections from the same source IP accumulate a +10 repetition score, reflecting persistence or sustained attack campaigns.</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px">
+            <div>
+              <div class="section-title" style="margin-bottom:8px">Risk Thresholds</div>
+              <div class="risk-bars">
+                <div class="risk-bar-row">
+                  <span class="risk-bar-label"><span class="badge badge-critical">Critical</span></span>
+                  <div class="risk-bar-track"><div class="risk-bar-fill" style="width:100%;background:var(--critical)"></div></div>
+                  <span class="risk-bar-count">75–100</span>
+                </div>
+                <div class="risk-bar-row">
+                  <span class="risk-bar-label"><span class="badge badge-high">High</span></span>
+                  <div class="risk-bar-track"><div class="risk-bar-fill" style="width:74%;background:var(--high)"></div></div>
+                  <span class="risk-bar-count">50–74</span>
+                </div>
+                <div class="risk-bar-row">
+                  <span class="risk-bar-label"><span class="badge badge-medium">Medium</span></span>
+                  <div class="risk-bar-track"><div class="risk-bar-fill" style="width:49%;background:var(--medium)"></div></div>
+                  <span class="risk-bar-count">25–49</span>
+                </div>
+                <div class="risk-bar-row">
+                  <span class="risk-bar-label"><span class="badge badge-low">Low</span></span>
+                  <div class="risk-bar-track"><div class="risk-bar-fill" style="width:24%;background:var(--low)"></div></div>
+                  <span class="risk-bar-count">0–24</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="section-title" style="margin-bottom:8px">Scoring Rules</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0;border-bottom:1px solid var(--border-soft)">
+                  <span class="text-2">Malware keyword</span><span class="badge badge-critical">+40</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0;border-bottom:1px solid var(--border-soft)">
+                  <span class="text-2">Severity 1 (critical)</span><span class="badge badge-high">+40</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0;border-bottom:1px solid var(--border-soft)">
+                  <span class="text-2">Brute force keyword</span><span class="badge badge-high">+30</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0;border-bottom:1px solid var(--border-soft)">
+                  <span class="text-2">Scan keyword</span><span class="badge badge-medium">+20</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0;border-bottom:1px solid var(--border-soft)">
+                  <span class="text-2">Unique ports &gt; 10</span><span class="badge badge-medium">+20</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0">
+                  <span class="text-2">Burst traffic</span><span class="badge badge-low">+15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/common.js?v=1.0.1"></script>
+<script>
+requireAuth();
+
+(function () {
+  refreshApiStatus("apiStatus");
+  setUpdated("lastUpdated");
+
+  Promise.all([
+    apiFetch("/dashboard/summary").catch(function () { return null; }),
+    apiFetch("/dashboard/risk-distribution").catch(function () { return null; }),
+    apiFetch("/dashboard/top-attackers").catch(function () { return null; }),
+  ]).then(function (results) {
+    var summary   = results[0];
+    var dist      = results[1];
+    var attackers = results[2];
+
+    var total    = safeNum(summary && summary.total_alerts, 0);
+    var critical = safeNum(summary && summary.critical_count, 0);
+    var high     = safeNum(summary && summary.high_count, 0);
+    var medium   = safeNum(summary && summary.medium_count, 0);
+    var low      = safeNum(summary && summary.low_count, 0);
+
+    var elT  = document.getElementById("anTotal");
+    var elHC = document.getElementById("anHighCrit");
+    var elML = document.getElementById("anMedLow");
+    if (elT)  elT.textContent  = total;
+    if (elHC) elHC.textContent = critical + high;
+    if (elML) elML.textContent = medium + low;
+
+    /* Risk bars from distribution array */
+    var barsEl  = document.getElementById("anRiskBars");
+    var distArr = Array.isArray(dist && dist.distribution) ? dist.distribution : [];
+    var byLevel = {};
+    distArr.forEach(function (item) {
+      if (item && item.risk_level) byLevel[String(item.risk_level).toUpperCase()] = safeNum(item.count, 0);
+    });
+
+    var levelDefs = [
+      { label: "Critical", key: "CRITICAL", color: "var(--critical)", fb: critical },
+      { label: "High",     key: "HIGH",     color: "var(--high)",     fb: high     },
+      { label: "Medium",   key: "MEDIUM",   color: "var(--medium)",   fb: medium   },
+      { label: "Low",      key: "LOW",      color: "var(--low)",      fb: low      },
+    ];
+    var rows     = levelDefs.map(function (d) { return { label: d.label, count: safeNum(byLevel[d.key], d.fb), color: d.color }; });
+    var maxCount = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([1]));
+
+    if (barsEl) {
+      barsEl.innerHTML = '<div class="risk-bars">' +
+        rows.map(function (r) {
+          var pct = Math.round((r.count / maxCount) * 100);
+          return '<div class="risk-bar-row">' +
+            '<span class="risk-bar-label">' + escHtml(r.label) + '</span>' +
+            '<div class="risk-bar-track"><div class="risk-bar-fill" style="width:' + pct + '%;background:' + r.color + '"></div></div>' +
+            '<span class="risk-bar-count">' + r.count + '</span></div>';
+        }).join("") + "</div>";
+    }
+
+    /* Attacker analysis */
+    var attEl = document.getElementById("anAttackers");
+    var ips   = Array.isArray(attackers) ? attackers : [];
+    if (!ips.length) {
+      renderEmpty(attEl, "No attackers detected", "No high-risk source IPs recorded.");
+    } else {
+      attEl.innerHTML = '<div class="attacker-list">' +
+        ips.slice(0, 8).map(function (a, i) {
+          var ip    = safeStr(a && a.src_ip);
+          var score = safeNum(a && a.max_risk_score, 0);
+          var cnt   = safeNum(a && a.alert_count, 0);
+          var cls   = score >= 75 ? "badge-critical" : score >= 50 ? "badge-high" : score >= 25 ? "badge-medium" : "badge-low";
+          return '<div class="attacker-row">' +
+            '<span class="attacker-rank">' + (i + 1) + '</span>' +
+            '<span class="attacker-ip">' + escHtml(ip) + '</span>' +
+            '<span class="attacker-meta">' +
+            '<span class="badge ' + cls + '">' + score.toFixed(1) + '</span>' +
+            '<span>' + cnt + ' event' + (cnt !== 1 ? 's' : '') + '</span>' +
+            '</span></div>';
+        }).join("") + "</div>";
+    }
+  }).catch(function (err) {
+    console.error("Analytics error:", err);
+  });
+})();
+</script>
+</body>
+</html>

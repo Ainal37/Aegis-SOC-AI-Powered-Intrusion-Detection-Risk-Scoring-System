@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Aegis SOC — AI-Powered Intrusion Detection</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.1" />
+</head>
+<body class="landing-page">
+
+  <!-- Nav -->
+  <nav class="landing-nav">
+    <div class="landing-nav-brand">
+      <div class="landing-nav-logo">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+      <span class="landing-nav-name">Aegis SOC</span>
+    </div>
+    <div class="landing-nav-links">
+      <a id="navDashboard" href="login.html" class="btn btn-ghost btn-sm">Dashboard</a>
+      <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="12" r="4"/>
+      </svg>
+      AI-Powered Threat Intelligence Platform
+    </div>
+
+    <h1 class="hero-title">
+      Intrusion Detection<br/><span>Command Center</span>
+    </h1>
+
+    <p class="hero-sub">
+      Aegis SOC ingests Suricata network telemetry, extracts behavioral signals,
+      computes real-time risk scores, and surfaces critical threats through
+      an enterprise-grade analyst console.
+    </p>
+
+    <div class="hero-actions">
+      <a href="login.html" class="btn btn-primary">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H2.25"/>
+        </svg>
+        Sign In to Console
+      </a>
+      <a id="heroDash" href="login.html" class="btn btn-secondary">Open Dashboard</a>
+      <a id="heroAlerts" href="login.html" class="btn btn-ghost">Browse Alerts</a>
+    </div>
+
+    <!-- Live status grid -->
+    <div class="status-grid">
+      <div class="status-cell">
+        <div class="status-cell-value" id="landingTotal">—</div>
+        <div class="status-cell-label">Total Alerts</div>
+      </div>
+      <div class="status-cell">
+        <div class="status-cell-value" id="landingCritical" style="color:var(--critical)">—</div>
+        <div class="status-cell-label">Critical Threats</div>
+      </div>
+      <div class="status-cell">
+        <div class="status-cell-value" id="landingApi">—</div>
+        <div class="status-cell-label">API Status</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/common.js?v=1.0.1"></script>
+  <script>
+    (function () {
+      /* Point links directly to pages if already authenticated */
+      if (isLoggedIn()) {
+        var nd = document.getElementById("navDashboard");
+        var hd = document.getElementById("heroDash");
+        var ha = document.getElementById("heroAlerts");
+        if (nd) nd.href = "dashboard.html";
+        if (hd) hd.href = "dashboard.html";
+        if (ha) ha.href = "alerts.html";
+      }
+
+      /* Fetch live backend counters */
+      Promise.all([
+        apiFetch("/health").catch(function () { return null; }),
+        apiFetch("/dashboard/summary").catch(function () { return null; }),
+      ]).then(function (results) {
+        var health  = results[0];
+        var summary = results[1];
+        var elT  = document.getElementById("landingTotal");
+        var elC  = document.getElementById("landingCritical");
+        var elA  = document.getElementById("landingApi");
+
+        if (elT) elT.textContent = safeNum(summary && summary.total_alerts, 0);
+        if (elC) elC.textContent = safeNum(summary && summary.critical_count, 0);
+
+        var ok = health && safeStr(health.mysql, "").toLowerCase() === "connected";
+        if (elA) {
+          elA.textContent  = ok ? "Online" : (health ? "Degraded" : "Offline");
+          elA.style.color  = ok ? "var(--low)" : "var(--critical)";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

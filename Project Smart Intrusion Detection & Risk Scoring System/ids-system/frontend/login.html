@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Sign In — Aegis SOC</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.1" />
+</head>
+<body class="login-page">
+
+  <div class="login-wrap">
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="login-brand-logo">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+      <div class="login-brand-name">Aegis SOC</div>
+      <div class="login-brand-tagline">AI-Powered Intrusion Detection &amp; Threat Intelligence Command Center</div>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+      <div class="login-card-title">Secure analyst access</div>
+      <div class="login-card-sub">Sign in to enter the secure analyst monitoring workspace.</div>
+
+      <div id="loginError" class="login-error" role="alert"></div>
+
+      <form id="loginForm" class="login-form" autocomplete="on" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="inputEmail">Email address</label>
+          <div class="form-input-wrap">
+            <input
+              id="inputEmail"
+              type="email"
+              class="form-input"
+              placeholder="analyst@aegissoc.local"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputPassword">Password</label>
+          <div class="form-input-wrap">
+            <input
+              id="inputPassword"
+              type="password"
+              class="form-input has-suffix"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="togglePw" class="input-suffix-btn" aria-label="Toggle password visibility">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnSignIn" class="btn-login">Sign In</button>
+      </form>
+    </div>
+
+    <div class="login-footer">
+      Demo mode: enter any email + password to continue<br/>
+      <span class="muted">Aegis SOC &mdash; Threat monitoring platform &mdash; v1.0.1</span>
+    </div>
+  </div>
+
+  <script src="assets/js/common.js?v=1.0.1"></script>
+  <script src="assets/js/auth.js?v=1.0.1"></script>
+</body>
+</html>
